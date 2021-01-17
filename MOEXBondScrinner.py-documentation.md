@@ -69,6 +69,10 @@ All 4 classes contain only static methods and are used only for logical segregat
 
 **_convert_list_to_calendar**( input_list, date_field_name, value_field_name )
 ## BondsCSVWriter
-**output_csv**( bonds_list, *remove_offer_date=False, filename='result.csv'* )
+**output_csv**( bonds_list, *remove_offer_date=False, filename='result.csv'* ) - Function to save bonds list after all filtering into .csv file. Returns nothing.
+- Input parameter `bonds_list` (*list*, mandatory) - List of bonds, that will be saved into .csv file
+- Input parameter `remove_offer_date` (*boolean*, optional) - If set to True, removes column OFFER_DATE from output. Default is 'False'
+- Input parameter `filename` (*string*, optional) - Filename for csv ouput. Default is 'result.csv'
 
-**_localize_floats**( input_dict )
+**_localize_floats**( input_dict ) - Internal function to change foat delimeter from dot ('.') to comma (','). Replaces all float type values in input dictionary with their string representation with comma. Returns transformed dictionary.
+- Input parameter `input_dict` (*dictionary*, mandatory) - dictionary to modify.
