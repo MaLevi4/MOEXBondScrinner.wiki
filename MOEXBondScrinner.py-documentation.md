@@ -8,20 +8,20 @@ All 4 classes contain only static methods and are used only for logical segregat
 | **BondsCSVWriter** | Class that contains functions for writing output to .csv file. |
 # Functions description
 ## BondsMOEXDataRetriever
-**load_or_retrieve**( *bonds_group_list=(7, 58)* )
-- Input parameter `bonds_group_list` (*list*, optional) - 
+**load_or_retrieve**( *bonds_group_list=(7, 58)* ) - Function that first tries to get data about all bonds from local .json file with filename of today date. If there is no such .json file, new data is retreived from MOEX API. There are several steps of retreiving data: getting list of bonds, getting description for every bond, getting data about trades with every bond, getting data about coupons and amortisation for every bond. While data is retreived, it is saved to .json file for cache. Data is cached into .json file after every step of data retreiving. Returns list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
+- Input parameter `bonds_group_list` (*list*, optional) - List with ids of MOEX boardgroups. Details of these ids can be found here (https://iss.moex.com/iss/engines/stock/markets/bonds/boardgroups/) Default is (7, 58).
 
-**get_bonds_info**( bonds_group_list )
-- Input parameter `bonds_group_list` (*list*, mandatory) - 
+**get_bonds_info**( bonds_group_list ) - Function that retrieves list of bonds with common properties from MOEX using API. Returns list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
+- Input parameter `bonds_group_list` (*list*, mandatory) - List with ids of MOEX boardgroups. Details of these ids can be found here (https://iss.moex.com/iss/engines/stock/markets/bonds/boardgroups/) Default is (7, 58).
 
-**get_bond_description**( sec_id )
-- Input parameter `sec_id` (*string*, mandatory) - 
+**get_bond_description**( sec_id ) - Function that retrieves type, emitter_id and is_qualified_investor flag about bond from MOEX using API. Returns dictionary with this three parameters, using as dictionary keys "ISQUALIFIEDINVESTORS", "TYPE", "EMITTER_ID".
+- Input parameter `sec_id` (*string*, mandatory) - security_id of bond (for most bonds it is same as ISIN).
 
-**get_bond_payments**( sec_id )
-- Input parameter `sec_id` (*string*, mandatory) - 
+**get_bond_payments**( sec_id ) - Function that retrieves info about coupons, amortisation and offer about bond from MOEX using API. Returns 3 lists: list with coupon payments, list with amortisation payments, list with offer payments.
+- Input parameter `sec_id` (*string*, mandatory) - security_id of bond (for most bonds it is same as ISIN).
 
 **get_bonds_sales_history**( sec_id, *days_delta=15*)
-- Input parameter `sec_id` (*string*, mandatory) - 
+- Input parameter `sec_id` (*string*, mandatory) - security_id of bond (for most bonds it is same as ISIN). 
 - Input parameter `days_delta` (*integer*, optional) - 
 
 **enrich_bonds_description**( bonds_list )
