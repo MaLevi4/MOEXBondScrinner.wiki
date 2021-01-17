@@ -72,4 +72,3 @@ _convert_list_to_calendar
 output_csv
 
 _localize_floats
-# Emitters enrichment description
