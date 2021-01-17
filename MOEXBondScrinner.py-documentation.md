@@ -8,67 +8,67 @@ All 4 classes contain only static methods and are used only for logical segregat
 | **BondsCSVWriter** | Class that contains functions for writing output to .csv file. |
 # Functions description
 ## BondsMOEXDataRetriever
-load_or_retrieve
+**load_or_retrieve**( *bonds_group_list=(7, 58)* )
 
-get_bonds_info
+**get_bonds_info**( bonds_group_list )
 
-get_bond_description
+**get_bond_description**( sec_id )
 
-get_bond_payments
+**get_bond_payments**( sec_id )
 
-get_bonds_sales_history
+**get_bonds_sales_history**( sec_id, *days_delta=15*)
 
-enrich_bonds_description
+**enrich_bonds_description**( bonds_list )
 
-enrich_bonds_payments
+**enrich_bonds_payments**( bonds_list )
 
-enrich_bonds_sales_history
+**enrich_bonds_sales_history**( bonds_list )
 
-dump_results_to_file
+**dump_results_to_file**( bonds_list, filename, status )
 
-load_results_from_file
+**load_results_from_file**( filename )
 
-_convert_data_to_dict
+**_convert_data_to_dict**( data, root_name )
 
 ## BondsMOEXFilter
-filter_bonds_advanced
+**filter_bonds_advanced**( bonds_list, filter_description_dict )
 
-filter_bonds_by_expiration_date
+**filter_bonds_by_expiration_date**( bonds_list, upper_bound, *bottom_bound=None, filter_infinity=True, use_offer_date=False* )
 
-filter_bonds_by_value
+**filter_bonds_by_value**( bonds_list, upper_bound, *bottom_bound=None* )
 
-filter_bonds_by_qualification
+**filter_bonds_by_qualification**( bonds_list )
 
-filter_bonds_by_amortization
+**filter_bonds_by_amortization**( bonds_list )
 
-filter_bonds_by_offer
+**filter_bonds_by_offer**( bonds_list )
 
-filter_bonds_by_null_price
+**filter_bonds_by_null_price**( bonds_list )
 
-filter_bonds_without_sales
+**filter_bonds_without_sales**( bonds_list, *threshold_deal=10, threshold_amount=50* )
 
-filter_bonds_by_isin_blacklist
+**filter_bonds_by_isin_blacklist**( bonds_list, black_list )
 
-check_specific_bond_existence
+**check_specific_bond_existence**( bonds_list, isin )
 
-get_specific_bond
+**get_specific_bond**( bonds_list, isin )
 ## BondsCustomCalculationAndFilter
-calculate_bonds_profit
+**calculate_bonds_profit**( bonds_list, commission_ratio )
 
-calculate_bond_profit
+**calculate_bond_profit**( bond, commission_ratio )
 
-calculate_bond_profit_old
+**calculate_bond_profit_old**( bond, commission_ratio )
 
-enrich_bonds_emitter_local
+**enrich_bonds_emitter_local**( bonds_list, *local_db_name='emitters.db'* )
 
-filter_bonds_by_profit_ratio
+**filter_bonds_by_profit_ratio**( bonds_list, bottom_bound, *upper_bound=None* )
 
-filter_bonds_by_emitter
+**filter_bonds_by_emitter**( bonds_list )
 
-force_moex_mistakes
+**force_moex_mistakes**( bonds_list, *mistakes_dict=None* )
 
-_convert_list_to_calendar
+**_convert_list_to_calendar**( input_list, date_field_name, value_field_name )
 ## BondsCSVWriter
-output_csv
+**output_csv**( bonds_list, *remove_offer_date=False, filename='result.csv'* )
 
-_localize_floats
+**_localize_floats**( input_dict )
