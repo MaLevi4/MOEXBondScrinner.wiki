@@ -9,65 +9,119 @@ All 4 classes contain only static methods and are used only for logical segregat
 # Functions description
 ## BondsMOEXDataRetriever
 **load_or_retrieve**( *bonds_group_list=(7, 58)* )
+- Input parameter `bonds_group_list` (*list*, optional) - 
 
 **get_bonds_info**( bonds_group_list )
+- Input parameter `bonds_group_list` (*list*, mandatory) - 
 
 **get_bond_description**( sec_id )
+- Input parameter `sec_id` (*string*, mandatory) - 
 
 **get_bond_payments**( sec_id )
+- Input parameter `sec_id` (*string*, mandatory) - 
 
 **get_bonds_sales_history**( sec_id, *days_delta=15*)
+- Input parameter `sec_id` (*string*, mandatory) - 
+- Input parameter `days_delta` (*integer*, optional) - 
 
 **enrich_bonds_description**( bonds_list )
+- Input parameter `bonds_list` (*list*, mandatory) - 
 
 **enrich_bonds_payments**( bonds_list )
+- Input parameter `bonds_list` (*list*, mandatory) - 
 
 **enrich_bonds_sales_history**( bonds_list )
+- Input parameter `bonds_list` (*list*, mandatory) - 
 
-**dump_results_to_file**( bonds_list, filename, status )
+**dump_results_to_file**( bonds_list, filename, status)
+- Input parameter `bonds_list` (*list*, mandatory) - 
+- Input parameter `filename` (*string*, mandatory) - 
+- Input parameter `status` (*string*, mandatory) - 
 
 **load_results_from_file**( filename )
+- Input parameter `filename` (*string*, mandatory) - 
 
 **_convert_data_to_dict**( data, root_name )
-
+- Input parameter `data` (*list*, mandatory) - 
+- Input parameter `root_name ` (*string*, mandatory) - 
 ## BondsMOEXFilter
 **filter_bonds_advanced**( bonds_list, filter_description_dict )
+- Input parameter `bonds_list` (*list*, mandatory) - 
+- Input parameter `filter_description_dict ` (*dictionary*, mandatory) - 
 
 **filter_bonds_by_expiration_date**( bonds_list, upper_bound, *bottom_bound=None, filter_infinity=True, use_offer_date=False* )
+- Input parameter `bonds_list` (*list*, mandatory) - 
+- Input parameter `upper_bound` (*datetime*, mandatory) - 
+- Input parameter `bottom_bound` (*datetime*, optional) - 
+- Input parameter `filter_infinity` (*boolean*, optional) - 
+- Input parameter `use_offer_date` (*boolean*, optional) - 
 
 **filter_bonds_by_value**( bonds_list, upper_bound, *bottom_bound=None* )
+- Input parameter `bonds_list` (*list*, mandatory) - 
+- Input parameter `upper_bound` (*integer*, mandatory) - 
+- Input parameter `bottom_bound` (*integer*, optional) - 
 
 **filter_bonds_by_qualification**( bonds_list )
+- Input parameter `bonds_list` (*list*, mandatory) - 
 
 **filter_bonds_by_amortization**( bonds_list )
+- Input parameter `bonds_list` (*list*, mandatory) - 
 
 **filter_bonds_by_offer**( bonds_list )
+- Input parameter `bonds_list` (*list*, mandatory) - 
 
 **filter_bonds_by_null_price**( bonds_list )
+- Input parameter `bonds_list` (*list*, mandatory) - 
 
 **filter_bonds_without_sales**( bonds_list, *threshold_deal=10, threshold_amount=50* )
+- Input parameter `bonds_list` (*list*, mandatory) - 
+- Input parameter `threshold_deal` (*integer*, optional) - 
+- Input parameter `threshold_amount` (*integer*, optional) - 
 
 **filter_bonds_by_isin_blacklist**( bonds_list, black_list )
+- Input parameter `bonds_list` (*list*, mandatory) - 
+- Input parameter `black_list` (*list*, mandatory) - 
 
 **check_specific_bond_existence**( bonds_list, isin )
+- Input parameter `bonds_list` (*list*, mandatory) - 
+- Input parameter `isin` (*string*, mandatory) - 
 
 **get_specific_bond**( bonds_list, isin )
+- Input parameter `bonds_list` (*list*, mandatory) - 
+- Input parameter `isin` (*string*, mandatory) - 
 ## BondsCustomCalculationAndFilter
 **calculate_bonds_profit**( bonds_list, commission_ratio )
+- Input parameter `bonds_list` (*list*, mandatory) - 
+- Input parameter `commission_ratio` (*float*, mandatory) - 
 
 **calculate_bond_profit**( bond, commission_ratio )
+- Input parameter `bond` (*dictionary*, mandatory) - 
+- Input parameter `commission_ratio` (*float*, mandatory) - 
 
 **calculate_bond_profit_old**( bond, commission_ratio )
+- Input parameter `bond` (*dictionary*, mandatory) - 
+- Input parameter `commission_ratio` (*float*, mandatory) - 
 
 **enrich_bonds_emitter_local**( bonds_list, *local_db_name='emitters.db'* )
+- Input parameter `bonds_list` (*list*, mandatory) - 
+- Input parameter `local_db_name` (*string*, mandatory) - 
 
 **filter_bonds_by_profit_ratio**( bonds_list, bottom_bound, *upper_bound=None* )
+- Input parameter `bonds_list` (*list*, mandatory) - 
+- Input parameter `bottom_bound` (*float*, mandatory) - 
+- Input parameter `upper_bound` (*float*, optional) - 
 
 **filter_bonds_by_emitter**( bonds_list )
+- Input parameter `bonds_list` (*list*, mandatory) - 
 
 **force_moex_mistakes**( bonds_list, *mistakes_dict=None* )
+- Input parameter `bonds_list` (*list*, mandatory) - 
+- Input parameter `mistakes_dict` (*dictionary*, mandatory) - 
 
 **_convert_list_to_calendar**( input_list, date_field_name, value_field_name )
+- Input parameter `input_list` (*list*, mandatory) - 
+- Input parameter `date_field_name` (*string*, mandatory) - 
+- Input parameter `value_field_name` (*string*, mandatory) - 
 ## BondsCSVWriter
 **output_csv**( bonds_list, *remove_offer_date=False, filename='result.csv'* ) - Function to save bonds list after all filtering into .csv file. Returns nothing.
 - Input parameter `bonds_list` (*list*, mandatory) - List of bonds, that will be saved into .csv file
