@@ -15,23 +15,23 @@ All 4 classes contain only static methods and are used only for logical segregat
 - Input parameter `bonds_group_list` (*list*, mandatory) - List with ids of MOEX boardgroups. Details of these ids can be found here (https://iss.moex.com/iss/engines/stock/markets/bonds/boardgroups/) Default is (7, 58).
 
 **get_bond_description**( sec_id ) - Function that retrieves type, emitter_id and is_qualified_investor flag about bond from MOEX using API. Returns dictionary with this three parameters, using as dictionary keys "ISQUALIFIEDINVESTORS", "TYPE", "EMITTER_ID".
-- Input parameter `sec_id` (*string*, mandatory) - security_id of bond (for most bonds it is same as ISIN).
+- Input parameter `sec_id` (*string*, mandatory) - security_id of bond (for most bonds it is same as ISIN), for which data is requested.
 
-**get_bond_payments**( sec_id ) - Function that retrieves info about coupons, amortisation and offer about bond from MOEX using API. Returns 3 lists: list with coupon payments, list with amortisation payments, list with offer payments.
-- Input parameter `sec_id` (*string*, mandatory) - security_id of bond (for most bonds it is same as ISIN).
+**get_bond_payments**( sec_id ) - Function that retrieves data about coupons, amortisation and offer for bond (provided as input) from MOEX using API. Returns 3 lists: list with coupon payments, list with amortisation payments, list with offer payments.
+- Input parameter `sec_id` (*string*, mandatory) - security_id of bond (for most bonds it is same as ISIN), for which data is requested.
 
-**get_bonds_sales_history**( sec_id, *days_delta=15*)
-- Input parameter `sec_id` (*string*, mandatory) - security_id of bond (for most bonds it is same as ISIN). 
-- Input parameter `days_delta` (*integer*, optional) - 
+**get_bonds_sales_history**( sec_id, *days_delta=15*) - Function that retrieves data about trade history of specific bond (provided as input) from MOEX using API. Returns list with dictionary objects about trades per day: one dictionary for data about one trade day. 
+- Input parameter `sec_id` (*string*, mandatory) - security_id of bond (for most bonds it is same as ISIN), for which data is requested.
+- Input parameter `days_delta` (*integer*, optional) - duration of the interval in days for which data is requested. Requested period is [*today* - `days_delta`; *today*].
 
-**enrich_bonds_description**( bonds_list )
-- Input parameter `bonds_list` (*list*, mandatory) - 
+**enrich_bonds_description**( bonds_list ) - Function that retrieves additional data for all bonds in provided list (using function `get_bond_description`) and adds new data as new (key, value) data to dictionary object of every bond. Returns new list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
+- Input parameter `bonds_list` (*list*, mandatory) - List of dictionary-objects with info about bonds: every dictionary object corresponds to one bond. At this step every dictionary-object in list should have key 'SECID' (this key is presented after `get_bonds_info` function).
 
-**enrich_bonds_payments**( bonds_list )
-- Input parameter `bonds_list` (*list*, mandatory) - 
+**enrich_bonds_payments**( bonds_list ) - Function that retrieves data about coupons, amortisation and offer for all bonds in provided list (using function `get_bond_payments`) and adds new data as new (key, value) data to dictionary object of every bond. Returns new list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
+- Input parameter `bonds_list` (*list*, mandatory) - List of dictionary-objects with info about bonds: every dictionary object corresponds to one bond. At this step every dictionary-object in list should have key 'SECID' (this key is presented after `get_bonds_info` function).
 
-**enrich_bonds_sales_history**( bonds_list )
-- Input parameter `bonds_list` (*list*, mandatory) - 
+**enrich_bonds_sales_history**( bonds_list ) - Function that retrieves data about trade history of all bonds in provided list (using function `get_bonds_sales_history`) and adds new data as new (key, value) data to dictionary object of every bond. Returns new list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
+- Input parameter `bonds_list` (*list*, mandatory) - List of dictionary-objects with info about bonds: every dictionary object corresponds to one bond. At this step every dictionary-object in list should have key 'SECID' (this key is presented after `get_bonds_info` function).
 
 **dump_results_to_file**( bonds_list, filename, status)
 - Input parameter `bonds_list` (*list*, mandatory) - 
