@@ -11,43 +11,68 @@ All 4 classes contain only static methods and are used only for logical segregat
 **load_or_retrieve**( *bonds_group_list=(7, 58)* ) - Function that first tries to get data about all bonds from local .json file with filename of today date. If there is no such .json file, new data is retreived from MOEX API. There are several steps of retreiving data: getting list of bonds, getting description for every bond, getting data about trades with every bond, getting data about coupons and amortisation for every bond. While data is retreived, it is saved to .json file for cache. Data is cached into .json file after every step of data retreiving. Returns list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
 - Input parameter `bonds_group_list` (*list*, optional) - List with ids of MOEX boardgroups. Details of these ids can be found here (https://iss.moex.com/iss/engines/stock/markets/bonds/boardgroups/) Default is (7, 58).
 
+***
+
 **get_bonds_info**( bonds_group_list ) - Function that retrieves list of bonds with common properties from MOEX using API. Returns list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
 - Input parameter `bonds_group_list` (*list*, mandatory) - List with ids of MOEX boardgroups. Details of these ids can be found here (https://iss.moex.com/iss/engines/stock/markets/bonds/boardgroups/) Default is (7, 58).
+
+***
 
 **get_bond_description**( sec_id ) - Function that retrieves type, emitter_id and is_qualified_investor flag about bond from MOEX using API. Returns dictionary with this three parameters, using as dictionary keys "ISQUALIFIEDINVESTORS", "TYPE", "EMITTER_ID".
 - Input parameter `sec_id` (*string*, mandatory) - security_id of bond (for most bonds it is same as ISIN), for which data is requested.
 
+***
+
 **get_bond_payments**( sec_id ) - Function that retrieves data about coupons, amortisation and offer for bond (provided as input) from MOEX using API. Returns 3 lists: list with coupon payments, list with amortisation payments, list with offer payments.
 - Input parameter `sec_id` (*string*, mandatory) - security_id of bond (for most bonds it is same as ISIN), for which data is requested.
+
+***
 
 **get_bonds_sales_history**( sec_id, *days_delta=15*) - Function that retrieves data about trade history of specific bond (provided as input) from MOEX using API. Returns list with dictionary objects about trades per day: one dictionary for data about one trade day. 
 - Input parameter `sec_id` (*string*, mandatory) - security_id of bond (for most bonds it is same as ISIN), for which data is requested.
 - Input parameter `days_delta` (*integer*, optional) - duration of the interval in days for which data is requested. Requested period is [*today* - `days_delta`; *today*].
 
+***
+
 **enrich_bonds_description**( bonds_list ) - Function that retrieves additional data for all bonds in provided list (using function `get_bond_description`) and adds new data as new (key, value) data to dictionary object of every bond. Returns new list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
 - Input parameter `bonds_list` (*list*, mandatory) - List of dictionary-objects with info about bonds: every dictionary object corresponds to one bond. At this step every dictionary-object in list should have key 'SECID' (this key is presented after `get_bonds_info` function).
+
+***
 
 **enrich_bonds_payments**( bonds_list ) - Function that retrieves data about coupons, amortisation and offer for all bonds in provided list (using function `get_bond_payments`) and adds new data as new (key, value) data to dictionary object of every bond. Returns new list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
 - Input parameter `bonds_list` (*list*, mandatory) - List of dictionary-objects with info about bonds: every dictionary object corresponds to one bond. At this step every dictionary-object in list should have key 'SECID' (this key is presented after `get_bonds_info` function).
 
+***
+
 **enrich_bonds_sales_history**( bonds_list ) - Function that retrieves data about trade history of all bonds in provided list (using function `get_bonds_sales_history`) and adds new data as new (key, value) data to dictionary object of every bond. Returns new list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
 - Input parameter `bonds_list` (*list*, mandatory) - List of dictionary-objects with info about bonds: every dictionary object corresponds to one bond. At this step every dictionary-object in list should have key 'SECID' (this key is presented after `get_bonds_info` function).
+
+***
 
 **dump_results_to_file**( bonds_list, filename, status)
 - Input parameter `bonds_list` (*list*, mandatory) - 
 - Input parameter `filename` (*string*, mandatory) - 
 - Input parameter `status` (*string*, mandatory) - 
 
+***
+
 **load_results_from_file**( filename )
 - Input parameter `filename` (*string*, mandatory) - 
+
+***
 
 **_convert_data_to_dict**( data, root_name )
 - Input parameter `data` (*list*, mandatory) - 
 - Input parameter `root_name ` (*string*, mandatory) - 
+
+***
+
 ## BondsMOEXFilter
 **filter_bonds_advanced**( bonds_list, filter_description_dict )
 - Input parameter `bonds_list` (*list*, mandatory) - 
 - Input parameter `filter_description_dict ` (*dictionary*, mandatory) - 
+
+***
 
 **filter_bonds_by_expiration_date**( bonds_list, upper_bound, *bottom_bound=None, filter_infinity=True, use_offer_date=False* )
 - Input parameter `bonds_list` (*list*, mandatory) - 
@@ -56,77 +81,117 @@ All 4 classes contain only static methods and are used only for logical segregat
 - Input parameter `filter_infinity` (*boolean*, optional) - 
 - Input parameter `use_offer_date` (*boolean*, optional) - 
 
+***
+
 **filter_bonds_by_value**( bonds_list, upper_bound, *bottom_bound=None* )
 - Input parameter `bonds_list` (*list*, mandatory) - 
 - Input parameter `upper_bound` (*integer*, mandatory) - 
 - Input parameter `bottom_bound` (*integer*, optional) - 
 
+***
+
 **filter_bonds_by_qualification**( bonds_list )
 - Input parameter `bonds_list` (*list*, mandatory) - 
+
+***
 
 **filter_bonds_by_amortization**( bonds_list )
 - Input parameter `bonds_list` (*list*, mandatory) - 
 
+***
+
 **filter_bonds_by_offer**( bonds_list )
 - Input parameter `bonds_list` (*list*, mandatory) - 
 
+***
+
 **filter_bonds_by_null_price**( bonds_list )
 - Input parameter `bonds_list` (*list*, mandatory) - 
+
+***
 
 **filter_bonds_without_sales**( bonds_list, *threshold_deal=10, threshold_amount=50* )
 - Input parameter `bonds_list` (*list*, mandatory) - 
 - Input parameter `threshold_deal` (*integer*, optional) - 
 - Input parameter `threshold_amount` (*integer*, optional) - 
 
+***
+
 **filter_bonds_by_isin_blacklist**( bonds_list, black_list )
 - Input parameter `bonds_list` (*list*, mandatory) - 
 - Input parameter `black_list` (*list*, mandatory) - 
+
+***
 
 **check_specific_bond_existence**( bonds_list, isin )
 - Input parameter `bonds_list` (*list*, mandatory) - 
 - Input parameter `isin` (*string*, mandatory) - 
 
+***
+
 **get_specific_bond**( bonds_list, isin )
 - Input parameter `bonds_list` (*list*, mandatory) - 
 - Input parameter `isin` (*string*, mandatory) - 
+
+***
+
 ## BondsCustomCalculationAndFilter
 **calculate_bonds_profit**( bonds_list, commission_ratio )
 - Input parameter `bonds_list` (*list*, mandatory) - 
 - Input parameter `commission_ratio` (*float*, mandatory) - 
 
+***
+
 **calculate_bond_profit**( bond, commission_ratio )
 - Input parameter `bond` (*dictionary*, mandatory) - 
 - Input parameter `commission_ratio` (*float*, mandatory) - 
+
+***
 
 **calculate_bond_profit_old**( bond, commission_ratio )
 - Input parameter `bond` (*dictionary*, mandatory) - 
 - Input parameter `commission_ratio` (*float*, mandatory) - 
 
+***
+
 **enrich_bonds_emitter_local**( bonds_list, *local_db_name='emitters.db'* )
 - Input parameter `bonds_list` (*list*, mandatory) - 
 - Input parameter `local_db_name` (*string*, mandatory) - 
+
+***
 
 **filter_bonds_by_profit_ratio**( bonds_list, bottom_bound, *upper_bound=None* )
 - Input parameter `bonds_list` (*list*, mandatory) - 
 - Input parameter `bottom_bound` (*float*, mandatory) - 
 - Input parameter `upper_bound` (*float*, optional) - 
 
+***
+
 **filter_bonds_by_emitter**( bonds_list )
 - Input parameter `bonds_list` (*list*, mandatory) - 
+
+***
 
 **force_moex_mistakes**( bonds_list, *mistakes_dict=None* )
 - Input parameter `bonds_list` (*list*, mandatory) - 
 - Input parameter `mistakes_dict` (*dictionary*, mandatory) - 
 
+***
+
 **_convert_list_to_calendar**( input_list, date_field_name, value_field_name )
 - Input parameter `input_list` (*list*, mandatory) - 
 - Input parameter `date_field_name` (*string*, mandatory) - 
 - Input parameter `value_field_name` (*string*, mandatory) - 
+
+***
+
 ## BondsCSVWriter
 **output_csv**( bonds_list, *remove_offer_date=False, filename='result.csv'* ) - Function to save bonds list after all filtering into .csv file. Returns nothing.
 - Input parameter `bonds_list` (*list*, mandatory) - List of bonds, that will be saved into .csv file
 - Input parameter `remove_offer_date` (*boolean*, optional) - If set to True, removes column OFFER_DATE from output. Default is 'False'
 - Input parameter `filename` (*string*, optional) - Filename for csv ouput. Default is 'result.csv'
+
+***
 
 **_localize_floats**( input_dict ) - Internal function to change foat delimeter from dot ('.') to comma (','). Replaces all float type values in input dictionary with their string representation with comma. Returns transformed dictionary.
 - Input parameter `input_dict` (*dictionary*, mandatory) - dictionary to modify.
