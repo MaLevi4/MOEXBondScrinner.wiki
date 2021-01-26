@@ -9,12 +9,12 @@ All 4 classes contain only static methods and are used only for logical segregat
 # Functions description
 ## BondsMOEXDataRetriever
 **load_or_retrieve**( *bonds_group_list=(7, 58)* ) - Function that first tries to get data about all bonds from local .json file with filename of today date. If there is no such .json file, new data is retreived from MOEX API. There are several steps of retreiving data: getting list of bonds, getting description for every bond, getting data about trades with every bond, getting data about coupons and amortisation for every bond. While data is retreived, it is saved to .json file for cache. Data is cached into .json file after every step of data retreiving. Returns list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
-- Input parameter `bonds_group_list` (*list*, optional) - List with ids of MOEX boardgroups. Details of these ids can be found here (https://iss.moex.com/iss/engines/stock/markets/bonds/boardgroups/) Default is (7, 58).
+- Input parameter `bonds_group_list` (*list*, optional) - List with ids of MOEX boardgroups. Details of these ids can be found here (https://iss.moex.com/iss/engines/stock/markets/bonds/boardgroups/). Default is (7, 58).
 
 ***
 
 **get_bonds_info**( bonds_group_list ) - Function that retrieves list of bonds with common properties from MOEX using API. Returns list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
-- Input parameter `bonds_group_list` (*list*, mandatory) - List with ids of MOEX boardgroups. Details of these ids can be found here (https://iss.moex.com/iss/engines/stock/markets/bonds/boardgroups/) Default is (7, 58).
+- Input parameter `bonds_group_list` (*list*, mandatory) - List with ids of MOEX boardgroups. Details of these ids can be found here (https://iss.moex.com/iss/engines/stock/markets/bonds/boardgroups/). Default is (7, 58).
 
 ***
 
@@ -30,7 +30,7 @@ All 4 classes contain only static methods and are used only for logical segregat
 
 **get_bonds_sales_history**( sec_id, *days_delta=15*) - Function that retrieves data about trade history of specific bond (provided as input) from MOEX using API. Returns list with dictionary objects about trades per day: one dictionary for data about one trade day. 
 - Input parameter `sec_id` (*string*, mandatory) - security_id of bond (for most bonds it is same as ISIN), for which data is requested.
-- Input parameter `days_delta` (*integer*, optional) - duration of the interval in days for which data is requested. Requested period is [*today* - `days_delta`; *today*].
+- Input parameter `days_delta` (*integer*, optional) - duration of the interval in days for which data is requested. Requested period is [*today* - `days_delta`; *today*]. Default is 15. This mean that data about trade history will bew requested for last 15 days by default.
 
 ***
 
