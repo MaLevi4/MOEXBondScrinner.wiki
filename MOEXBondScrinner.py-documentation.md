@@ -30,7 +30,7 @@ All 4 classes contain only static methods and are used only for logical segregat
 
 **get_bonds_sales_history**( sec_id, *days_delta=15*) - Function that retrieves data about trade history of specific bond (provided as input) from MOEX using API. Returns list with dictionary objects about trades per day: one dictionary for data about one trade day. 
 - Input parameter `sec_id` (*string*, mandatory) - security_id of bond (for most bonds it is same as ISIN), for which data is requested.
-- Input parameter `days_delta` (*integer*, optional) - duration of the interval in days for which data is requested. Requested period is [*today* - `days_delta`; *today*]. Default is 15. This mean that data about trade history will bew requested for last 15 days by default.
+- Input parameter `days_delta` (*integer*, optional) - duration of the interval in days for which data is requested. Requested period is [*today* - `days_delta`; *today*]. Default is 15: data about trade history will be requested for last 15 days by default.
 
 ***
 
