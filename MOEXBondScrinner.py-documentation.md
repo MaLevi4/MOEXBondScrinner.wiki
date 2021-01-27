@@ -56,7 +56,7 @@ All 4 classes contain only static methods and are used only for logical segregat
 
 ***
 
-**load_results_from_file**( filename ) - Function that loads data from local json file. Designed to be used in pair with **dump_results_to_file**. Returns dictionary corresponding to json-object that was read.
+**load_results_from_file**( filename ) - Function that loads data from local json file. Designed to be used in pair with **dump_results_to_file**-function. Returns dictionary corresponding to json-object that was read.
 - Input parameter `filename` (*string*, mandatory) - Path to file where data is saved.
 
 ***
@@ -68,9 +68,9 @@ All 4 classes contain only static methods and are used only for logical segregat
 ***
 
 ## BondsMOEXFilter
-**filter_bonds_advanced**( bonds_list, filter_description_dict )
+**filter_bonds_advanced**( bonds_list, filter_description_dict ) - 
 - Input parameter `bonds_list` (*list*, mandatory) - 
-- Input parameter `filter_description_dict ` (*dictionary*, mandatory) - 
+- Input parameter `filter_description_dict` (*dictionary*, mandatory) - 
 
 ***
 
@@ -90,8 +90,8 @@ All 4 classes contain only static methods and are used only for logical segregat
 
 ***
 
-**filter_bonds_by_qualification**( bonds_list )
-- Input parameter `bonds_list` (*list*, mandatory) - 
+**filter_bonds_by_qualification**( bonds_list ) - Function that excludes from list of dictionary-objects with info about bonds entries that are for qualified investors (have value 1 under 'ISQUALIFIEDINVESTORS' key). Returns filtered list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
+- Input parameter `bonds_list` (*list*, mandatory) - List of dictionary-objects with info about bonds: every dictionary object corresponds to one bond. At this step every dictionary-object in list should have key 'ISQUALIFIEDINVESTORS' (this key is presented after `enrich_bonds_description` function).
 
 ***
 
