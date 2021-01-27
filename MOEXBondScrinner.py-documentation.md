@@ -95,18 +95,19 @@ All 4 classes contain only static methods and are used only for logical segregat
 
 ***
 
-**filter_bonds_by_amortization**( bonds_list )
-- Input parameter `bonds_list` (*list*, mandatory) - 
+**filter_bonds_by_amortization**( bonds_list ) - Function that excludes from list of dictionary-objects with info about bonds entries that have amortization (have more than one object under 'amortizations' key). Returns filtered list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
+- Input parameter `bonds_list` (*list*, mandatory) - List of dictionary-objects with info about bonds: every dictionary object corresponds to one bond. At this step every dictionary-object in list should have key 'amortizations' (this key is presented after `enrich_bonds_payments` function).
 
 ***
 
-**filter_bonds_by_offer**( bonds_list )
-- Input parameter `bonds_list` (*list*, mandatory) - 
+**filter_bonds_by_offer**( bonds_list ) - Function that excludes from list of dictionary-objects with info about bonds entries that have offer (have value other than None under 'OFFERDATE' key). Returns filtered list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
+- Input parameter `bonds_list` (*list*, mandatory) - List of dictionary-objects with info about bonds: every dictionary object corresponds to one bond. At this step every dictionary-object in list should have key 'OFFERDATE' (this key is presented after `get_bonds_info` function).
+
 
 ***
 
-**filter_bonds_by_null_price**( bonds_list )
-- Input parameter `bonds_list` (*list*, mandatory) - 
+**filter_bonds_by_null_price**( bonds_list ) - Function that excludes from list of dictionary-objects with info about bonds entries that have no data about previous price (have None-value under 'PREVPRICE' key). Returns filtered list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
+- Input parameter `bonds_list` (*list*, mandatory) - List of dictionary-objects with info about bonds: every dictionary object corresponds to one bond. At this step every dictionary-object in list should have key 'PREVPRICE' (this key is presented after `get_bonds_info` function). 
 
 ***
 
