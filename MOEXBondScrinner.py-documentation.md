@@ -49,21 +49,21 @@ All 4 classes contain only static methods and are used only for logical segregat
 
 ***
 
-**dump_results_to_file**( bonds_list, filename, status)
-- Input parameter `bonds_list` (*list*, mandatory) - 
-- Input parameter `filename` (*string*, mandatory) - 
-- Input parameter `status` (*string*, mandatory) - 
+**dump_results_to_file**( bonds_list, filename, status) - Function that saves list of dictionary-objects with info about bonds into file in json-format for cache purpose. Saves json-object with two keys: 'data' (from `bonds_list` input parameter) and 'status' (from `status` input parameter). Returns nothing.
+- Input parameter `bonds_list` (*list*, mandatory) - List of dictionary-objects with info about bonds (every dictionary object corresponds to one bond) that will be saved to file. This list will be converted to json format and stored in 'data' key of resulting json-object.
+- Input parameter `filename` (*string*, mandatory) - Path to file where data should be saved. Since data is saving in json-format, it will make more sense if filename will and with .json extension.
+- Input parameter `status` (*string*, mandatory) - String that will be written in resulting json-object under 'status' key.
 
 ***
 
-**load_results_from_file**( filename )
-- Input parameter `filename` (*string*, mandatory) - 
+**load_results_from_file**( filename ) - Function that loads data from local json file. Designed to be used in pair with **dump_results_to_file**. Returns dictionary corresponding to json-object that was read.
+- Input parameter `filename` (*string*, mandatory) - Path to file where data is saved.
 
 ***
 
-**_convert_data_to_dict**( data, root_name )
-- Input parameter `data` (*list*, mandatory) - 
-- Input parameter `root_name ` (*string*, mandatory) - 
+**_convert_data_to_dict**( data, root_name ) - Internal function that converts data from MOEX API format to dictionary format. MOEX API returns data as dictionary containing two keys: 'columns' and 'data'. Value for 'columns' key is list of column names. Value for 'data' key is list of lists with values. This function converts described format to list of dictionary objects with column names as keys and values as values. Returns list of dictionary objects.
+- Input parameter `data` (*list*, mandatory) - Dictionary-object that was returned by MOEX API.
+- Input parameter `root_name ` (*string*, mandatory) - Key where interesting data is.
 
 ***
 
