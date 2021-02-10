@@ -83,10 +83,10 @@ All 4 classes contain only static methods and are used only for logical segregat
 
 ***
 
-**filter_bonds_by_value**( bonds_list, upper_bound, *bottom_bound=None* )
-- Input parameter `bonds_list` (*list*, mandatory) - 
-- Input parameter `upper_bound` (*integer*, mandatory) - 
-- Input parameter `bottom_bound` (*integer*, optional) - 
+**filter_bonds_by_value**( bonds_list, upper_bound, *bottom_bound=None* ) - Function that excludes from list of dictionary-objects with info about bonds entries that have bond value (initial price) more than provided upper bound (or less than provided bottom bound additionally). Returns filtered list of dictionary-objects with info about bonds: every dictionary object corresponds to one bond.
+- Input parameter `bonds_list` (*list*, mandatory) - List of dictionary-objects with info about bonds: every dictionary object corresponds to one bond. At this step every dictionary-object in list should have key 'FACEVALUE' (this key is presented after `get_bonds_info` function).
+- Input parameter `upper_bound` (*integer*, mandatory) - The highest value (including this value) of bond that is suitable for you. Everything that has value more than this will be filtered out.
+- Input parameter `bottom_bound` (*integer*, optional) - The lowest value (including this value) of bond that is suitable for you. Everything that has value less than this will be filtered out.
 
 ***
 
