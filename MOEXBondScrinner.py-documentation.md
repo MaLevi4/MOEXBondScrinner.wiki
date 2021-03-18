@@ -67,6 +67,14 @@ All 4 classes contain only static methods and are used only for logical segregat
 
 ***
 
+**_url_request**( request_url, *timeout=60*, *attempt_count=3*, *sleep_sec=60* ) - Internal function that hides code about retrying to get data by url. After failed attempt it sleeps for *sleep_sec* seconds. Returns parsed  object (from json) of MOEX API response.
+- Input parameter `request_url` (*string*, mandatory) - URL that need to be retreived.
+- Input parameter `timeout` (*integer*, optional) - Timeout of signle HTTP request in seconds. Default is 60.
+- Input parameter `attempt_count` (*integer*, optional) - Count of attempts to retreive data using provided url. Default is 3.
+- Input parameter `sleep_sec` (*integer*, optional) - Amount of seconds to sleep after failed attempt. Default is 60.
+
+***
+
 ## BondsMOEXFilter
 **filter_bonds_advanced**( bonds_list, filter_description_dict ) - 
 - Input parameter `bonds_list` (*list*, mandatory) - 
