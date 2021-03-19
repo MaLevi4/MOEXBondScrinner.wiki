@@ -144,21 +144,21 @@ All 4 classes contain only static methods and are used only for logical segregat
 
 ***
 
-**check_not_offer** ( bond )
-- Input parameter `bond` (*dictionary*, mandatory) - 
+**check_not_offer** ( bond ) - Function that checks if bond has offer or not. Under the hood the function checks if input object has value other than None under 'OFFERDATE' key. Returns *True* if bond has no offer, *False* if bond has offer, *None* if there was some error.
+- Input parameter `bond` (*dictionary*, mandatory) - Dictionary-object with info about bond. At this step dictionary-object should have key 'OFFERDATE' (this key is presented after `get_bonds_info` function).
 
 ***
 
-**check_not_amortization** ( bond, *ignore_last_step=True* )
+**check_not_amortization** ( bond, *ignore_last_step=True* ) - Function that checks if bond has amortization or not (has more than one object under 'amortizations' key). By default bond that has amortization, but has no amortization payments in future (only one payment is left at expiration date) will be marked as bond that has no amortization (return value will be *True*). This behaviour can be changed by specifying optional parameter *ignore_last_step*. Returns *True* if bond has no amortization, *False* if bond has amortization, *None* if there was some error.
 - Input parameter `bond` (*dictionary*, mandatory) - 
 - Input parameter `ignore_last_step` (*boolean*, optional) - 
 
 ***
 
-**_safe_get_time** (input_object, key, *time_format='%Y-%m-%d'* )
-- Input parameter `input_object` (*dictionary*, mandatory) - 
-- Input parameter `key` (*string*, mandatory) - 
-- Input parameter `time_format` (*string*, optional) - 
+**_safe_get_time** (input_object, key, *time_format='%Y-%m-%d'* ) - Internal function that hides try-except cases about converting time. Returns datetime object if parsing successeded or None if there was some error.
+- Input parameter `input_object` (*dictionary*, mandatory) - Dictionary that contains datetime for parsing under `key` key.
+- Input parameter `key` (*string*, mandatory) - Key that is used to find datetime for parsing in `input_ibject` dictionary
+- Input parameter `time_format` (*string*, optional) - Sting representation of time format for `strptime` function. Default is '%Y-%m-%d'.
 
 ***
 
