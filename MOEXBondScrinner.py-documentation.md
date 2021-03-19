@@ -144,6 +144,24 @@ All 4 classes contain only static methods and are used only for logical segregat
 
 ***
 
+**check_not_offer** ( bond )
+- Input parameter `bond` (*dictionary*, mandatory) - 
+
+***
+
+**check_not_amortization** ( bond, *ignore_last_step=True* )
+- Input parameter `bond` (*dictionary*, mandatory) - 
+- Input parameter `ignore_last_step` (*boolean*, optional) - 
+
+***
+
+**_safe_get_time** (input_object, key, *time_format='%Y-%m-%d'* )
+- Input parameter `input_object` (*dictionary*, mandatory) - 
+- Input parameter `key` (*string*, mandatory) - 
+- Input parameter `time_format` (*string*, optional) - 
+
+***
+
 ## BondsCustomCalculationAndFilter
 **calculate_bonds_profit**( bonds_list, commission_ratio )
 - Input parameter `bonds_list` (*list*, mandatory) - 
