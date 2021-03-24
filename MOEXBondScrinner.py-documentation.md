@@ -56,7 +56,7 @@ All 4 classes contain only static methods and are used only for logical segregat
 
 ***
 
-**load_results_from_file**( filename ) - Function that loads data from local json file. Designed to be used in pair with **dump_results_to_file**-function. Returns dictionary corresponding to json-object that was read.
+**load_results_from_file**( filename ) - Function that loads data from local json file. Designed to be used in pair with **dump_results_to_file**-function. Returns dictionary corresponding to json-object that was read. This function is unsafe: you must check file existance before using this function.
 - Input parameter `filename` (*string*, mandatory) - Path to file where data is saved.
 
 ***
@@ -202,6 +202,15 @@ All 4 classes contain only static methods and are used only for logical segregat
 **force_moex_mistakes**( bonds_list, *mistakes_dict=None* )
 - Input parameter `bonds_list` (*list*, mandatory) - 
 - Input parameter `mistakes_dict` (*dictionary*, mandatory) - 
+
+***
+
+**calculate_bond_profit_simple** ( bond, commission_ratio, today, *tax_ratio=0.13* )
+- Input parameter `bond` (*dictionary*, mandatory) - 
+- Input parameter `commission_ratio` (*float*, mandatory) - 
+- Input parameter `today` (*datetime*, mandatory) - 
+- Input parameter `tax_ratio` (*float*, optional) - 
+
 
 ***
 
