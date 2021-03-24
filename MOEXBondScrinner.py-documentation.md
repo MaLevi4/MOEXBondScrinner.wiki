@@ -205,11 +205,11 @@ All 4 classes contain only static methods and are used only for logical segregat
 
 ***
 
-**calculate_bond_profit_simple** ( bond, commission_ratio, today, *tax_ratio=0.13* )
-- Input parameter `bond` (*dictionary*, mandatory) - 
-- Input parameter `commission_ratio` (*float*, mandatory) - 
-- Input parameter `today` (*datetime*, mandatory) - 
-- Input parameter `tax_ratio` (*float*, optional) - 
+**calculate_bond_profit_simple** ( bond, commission_ratio, today, *tax_ratio=0.13* ) - Function that calculates profit ratio for simple bonds (with neither offer nor amortization). Details about how calculation is performed can be found on page [[Profit calculation method description](https://github.com/MaLevi4/MOEXBondScrinner/wiki/Profit-calculation-method-description)]. Returns two values: *float* profit year ratio and *string* description about coupons knowledge ('predefined' if all coupons are known now; 'extrapolated' - if not).
+- Input parameter `bond` (*dictionary*, mandatory) - Dictionary-object with info about bonds. It should contain keys 'PREVPRICE', 'FACEVALUE', 'ACCRUEDINT', 'coupons', 'MATDATE' (this keys are presented after `enrich_bonds_description` and `enrich_bonds_payments` functions).
+- Input parameter `commission_ratio` (*float*, mandatory) - Commision ration that is taken by your broker and by stock exchange. If it is 5% you should specify 0.05.
+- Input parameter `today` (*datetime*, mandatory) - Datetime object that represents day when you are going to buy the bond. It is needed to determine how long will you hold the bond.
+- Input parameter `tax_ratio` (*float*, optional) - Country taxex for your income. Default is 13%.
 
 
 ***
